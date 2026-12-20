@@ -1,0 +1,20 @@
+# Compiled binaries
+/sososynth
+*.o
+*.out
+
+# Build directories
+build/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Python
+__pycache__/
+.venv/
+
+# API keys
+.env
