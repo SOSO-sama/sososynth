@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -12,40 +13,33 @@ int main(){
     constexpr int sample_rate = 48000;
     constexpr double duration = 3.0;
 
-    constexpr double frequency_a = 440.0;
-    constexpr double frequency_b = 880.0;
-
-    constexpr double amplitude_a = 0.5;
-    constexpr double amplitude_b = 0.3;
-
     const std::string filename = "additive.wav";
 
-    // 生成信号 A
-    std::vector<double> samples_a = sine_wave(
-        sample_rate,
-        frequency_a,
-        duration,
-        amplitude_a
+    // 存储多个振荡器信号
+    std::vector<std::vector<double>> signals;
+
+    // 生成振荡器 A
+    signals.push_back(
+        sine_wave(sample_rate, 440.0, duration, 0.5)
     );
 
-    // 生成信号 B
-    std::vector<double> samples_b = sine_wave(
-        sample_rate,
-        frequency_b,
-        duration,
-        amplitude_b
+    // 生成振荡器 B
+    signals.push_back(
+        sine_wave(sample_rate, 880.0, duration, 0.3)
     );
 
-    // 加法合成
-    std::vector<double> mixed_samples = additive_synthesis(
-        samples_a,
-        samples_b
+    // 生成振荡器 C
+    signals.push_back(
+        sine_wave(sample_rate, 1320.0, duration, 0.1)
     );
+
+    // 多振荡器加法合成
+    std::vector<double> mixed_samples =
+        additive_synthesis(signals);
 
     // PCM16 量化
-    std::vector<std::int16_t> pcm_samples = convert_to_pcm16(
-        mixed_samples
-    );
+    std::vector<std::int16_t> pcm_samples =
+        convert_to_pcm16(mixed_samples);
 
     // 导出 WAV 文件
     bool success = write_wav(
@@ -54,7 +48,6 @@ int main(){
         sample_rate
     );
 
-    // 检查写入状态
     if (!success){
         std::cerr << "Failed to write WAV file." << std::endl;
         return 1;

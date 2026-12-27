@@ -21,3 +21,6 @@ __pycache__/
 
 #生成的音频文件
 .wav
+
+#用于测试文件
+text_preset_loader.cpp

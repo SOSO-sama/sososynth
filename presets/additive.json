@@ -1,0 +1,28 @@
+
+{
+    "version": 1,
+    "name": "Additive Synth",
+    "sample_rate": 48000,
+    "duration": 3.0,
+    "output": "additive.wav",
+    "synthesis": {
+        "type": "additive",
+        "oscillators": [
+            {
+                "waveform": "sine",
+                "frequency": 440.0,
+                "amplitude": 0.5
+            },
+            {
+                "waveform": "sine",
+                "frequency": 880.0,
+                "amplitude": 0.3
+            },
+            {
+                "waveform": "sine",
+                "frequency": 1320.0,
+                "amplitude": 0.1
+            }
+        ]
+    }
+}
