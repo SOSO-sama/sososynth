@@ -19,8 +19,8 @@ __pycache__/
 # API keys
 .env
 
-#生成的音频文件
-.wav
+# Generated audio (existing tracked examples are retained)
+*.wav
 
-#用于测试文件
-text_preset_loader.cpp
+# Local binary experiments
+/test.bin
