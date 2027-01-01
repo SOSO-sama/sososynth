@@ -2,6 +2,7 @@
 #include <fstream>
 #include <cstdint>
 #include <cmath>
+#include <stdexcept>
 
 
 std::vector<std::int16_t> convert_to_pcm16(
@@ -12,6 +13,15 @@ std::vector<std::int16_t> convert_to_pcm16(
     pcm_samples.reserve(samples.size());
 
     for(double sample : samples){
+        if (!std::isfinite(sample)){
+            throw std::invalid_argument ("Non-finite audio sample.");
+        }//检测是否为有限数值
+        if (sample < -1.0 ){
+            sample = -1.0;      
+        }
+        if (sample > 1.0){
+            sample = 1.0;
+        }//硬削波算法
         double scaled_sample = sample * pcm_max;
         double rounded_sample = std::round(scaled_sample);//四舍五入
         std::int16_t pcm_sample = static_cast<std::int16_t>(rounded_sample);//类型转换
