@@ -2,6 +2,8 @@
 #include <cassert>
 #include <iostream>
 #include <cmath>
+#include <limits>//std::numeric_limits 可以获取指定数据类型的数值特性。
+#include <stdexcept>
 
 int main(){
     std::vector<double> samples = {0.5, -2.0, 1.0};
@@ -50,6 +52,31 @@ int main(){
     }
     assert(exception_caught);
     std::cout<<"Invalid target peak test passed."<<std::endl;
+
+    //NaN异常测试
+    std::vector<double> nan_samples = {0.5,std::numeric_limits<double>::quiet_NaN(),0.8};
+    bool nan_caught = false;
+    try{
+        find_peak(nan_samples);
+    }
+    catch (const std::invalid_argument&){
+        nan_caught = true;
+    }
+    assert(nan_caught);
+    std::cout<<"NaN test passed."<<std::endl;
+
+
+    //inf异常测试
+    std::vector<double>inf_samples = {0.5,std::numeric_limits<double>::infinity(),0.8};
+    bool inf_caught = false;
+    try{
+        find_peak(inf_samples);
+    }
+    catch (const std::invalid_argument&){
+        inf_caught = true;
+    }
+    assert(inf_caught);
+    std::cout<<"inf test passed."<<std::endl;
 
     return 0;
 }
